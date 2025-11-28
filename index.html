@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚙️ Painel de Controle | Linhares Disk Água</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variáveis de Cores */
+        :root {
+            --primary-dark-blue: #0A3D62;
+            --accent-cyan: #00BCD4;
+            --whatsapp-green: #25D366;
+            --dark-text: #2c3e50;
+            --light-bg: #f4f6f9; /* Fundo do Dashboard */
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --font-family: 'Inter', sans-serif;
+        }
+
+        /* RESET GERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* TELA DE LOGIN */
+        #login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--primary-dark-blue), #126090);
+            position: absolute;
+            z-index: 1000;
+        }
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-box h2 {
+            color: var(--primary-dark-blue);
+            margin-bottom: 30px;
+            font-size: 2em;
+            font-weight: 700;
+        }
+        .login-box input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        .login-box button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--accent-cyan);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .login-box button:hover {
+            background-color: #009aa9;
+        }
+        #login-message {
+            color: #e74c3c;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* DASHBOARD LAYOUT */
+        #dashboard-container {
+            display: none; /* Escondido por padrão */
+            width: 100%;
+        }
+
+        /* SIDEBAR (MENU LATERAL) */
+        #sidebar {
+            width: 250px;
+            background-color: var(--primary-dark-blue);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+            min-height: 100vh;
+        }
+        #sidebar .logo {
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: 900;
+            margin-bottom: 40px;
+            color: var(--accent-cyan);
+            padding: 0 20px;
+        }
+        #sidebar nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-size: 1em;
+            border-left: 5px solid transparent;
+            transition: background-color 0.3s ease, border-left 0.3s ease;
+        }
+        #sidebar nav a:hover {
+            background-color: #126090;
+            border-left: 5px solid var(--accent-cyan);
+        }
+        #sidebar nav a i {
+            margin-right: 10px;
+        }
+
+        /* MAIN CONTENT */
+        #main-content {
+            flex-grow: 1;
+            padding: 30px;
+        }
+        #main-content header {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #main-content header h1 {
+            font-size: 1.8em;
+            color: var(--primary-dark-blue);
+        }
+
+        /* CARDS DE RESUMO */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            border-left: 5px solid var(--accent-cyan);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card .title {
+            font-size: 1em;
+            color: #777;
+            margin-bottom: 5px;
+        }
+        .card .value {
+            font-size: 2.5em;
+            font-weight: 900;
+            color: var(--primary-dark-blue);
+            display: flex;
+            align-items: center;
+        }
+        .card .value i {
+            font-size: 1.5em;
+            color: var(--accent-cyan);
+            margin-right: 15px;
+        }
+
+        /* GRÁFICOS (MOCKUP) */
+        .analytics {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+        }
+        .analytics h2 {
+            color: var(--primary-dark-blue);
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+        /* Simulação de Gráfico de Barras */
+        .chart-mockup {
+            height: 250px;
+            display: flex;
+            align-items: flex-end;
+            gap: 10px;
+            border-left: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+            padding-left: 10px;
+            padding-bottom: 5px;
+        }
+        .bar {
+            width: 15%;
+            background-color: var(--accent-cyan);
+            opacity: 0.8;
+            transition: background-color 0.3s ease;
+        }
+        .bar:nth-child(even) {
+            background-color: var(--primary-dark-blue);
+        }
+        .bar:hover {
+            opacity: 1;
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 768px) {
+            #sidebar {
+                width: 70px; /* Sidebar reduzida */
+            }
+            #sidebar .logo {
+                font-size: 1em;
+                margin-bottom: 20px;
+            }
+            #sidebar nav a {
+                padding: 15px 5px;
+                text-align: center;
+            }
+            #sidebar nav a span {
+                display: none; /* Esconde texto */
+            }
+            #main-content {
+                padding: 15px;
+            }
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+            .chart-mockup {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <div class="login-box">
+            <h2><i class="fas fa-lock"></i> PAINEL LINHARES</h2>
+            <input type="text" id="login-user" placeholder="Usuário (gu)">
+            <input type="password" id="login-pass" placeholder="Senha (123)">
+            <button onclick="checkLogin()">ENTRAR</button>
+            <p id="login-message"></p>
+        </div>
+    </div>
+
+    <div id="dashboard-container">
+        
+        <div id="sidebar">
+            <div class="logo">
+                <i class="fas fa-tint"></i> LINHARES
+            </div>
+            <nav>
+                <a href="#"><i class="fas fa-chart-line"></i> <span>Visão Geral</span></a>
+                <a href="#"><i class="fas fa-boxes"></i> <span>Estoque</span></a>
+                <a href="#"><i class="fas fa-cash-register"></i> <span>Vendas</span></a>
+                <a href="#"><i class="fas fa-chart-pie"></i> <span>Financeiro</span></a>
+                <a href="#"><i class="fas fa-users"></i> <span>Clientes</span></a>
+                <a href="#" onclick="logout()" style="margin-top: 50px;"><i class="fas fa-sign-out-alt"></i> <span>Sair</span></a>
+            </nav>
+        </div>
+
+        <div id="main-content">
+            <header>
+                <h1>Visão Geral do Negócio</h1>
+                <div>Bem-vindo(a), **Gu**</div>
+            </header>
+
+            <div class="summary-cards">
+                <div class="card">
+                    <div class="title">FATURAMENTO (Mês)</div>
+                    <div class="value"><i class="fas fa-dollar-sign"></i> R$ 12.890,00</div>
+                </div>
+                <div class="card">
+                    <div class="title">LUCRO (Mês)</div>
+                    <div class="value" style="border-left-color: var(--whatsapp-green);"><i class="fas fa-hand-holding-dollar" style="color: var(--whatsapp-green);"></i> R$ 3.560,00</div>
+                </div>
+                <div class="card">
+                    <div class="title">ESTOQUE (Galões 20L)</div>
+                    <div class="value" style="border-left-color: #f39c12;"><i class="fas fa-boxes" style="color: #f39c12;"></i> 450 un.</div>
+                </div>
+                <div class="card">
+                    <div class="title">CLIENTES ATIVOS</div>
+                    <div class="value" style="border-left-color: #9b59b6;"><i class="fas fa-users" style="color: #9b59b6;"></i> 185</div>
+                </div>
+            </div>
+
+            <div class="analytics">
+                <h2>Vendas Últimos 6 Meses</h2>
+                <div class="chart-mockup">
+                    <div class="bar" style="height: 60%;" title="Jul: 60%"></div>
+                    <div class="bar" style="height: 40%;" title="Ago: 40%"></div>
+                    <div class="bar" style="height: 85%;" title="Set: 85%"></div>
+                    <div class="bar" style="height: 70%;" title="Out: 70%"></div>
+                    <div class="bar" style="height: 95%;" title="Nov: 95%"></div>
+                    <div class="bar" style="height: 50%;" title="Dez: 50%"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const USER = 'gu';
+        const PASS = '123';
+
+        function checkLogin() {
+            const user = document.getElementById('login-user').value.trim();
+            const pass = document.getElementById('login-pass').value.trim();
+            const message = document.getElementById('login-message');
+            
+            if (user === USER && pass === PASS) {
+                message.textContent = '';
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('dashboard-container').style.display = 'flex';
+                // Note: Em um sistema real, você configuraria a sessão aqui
+            } else {
+                message.textContent = 'Usuário ou senha inválidos. Tente novamente.';
+            }
+        }
+
+        function logout() {
+            document.getElementById('dashboard-container').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'flex';
+            document.getElementById('login-user').value = '';
+            document.getElementById('login-pass').value = '';
+            document.getElementById('login-message').textContent = '';
+        }
+    </script>
+
+</body>
+</html>
